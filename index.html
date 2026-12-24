@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#023dfb"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SenSa | JEPA benchmarks and visual planning</title>
+<meta name="description" content="Explore SenSa’s CPU visual planning results on H-JEPA and PreplayWM tasks. Read the technical reports, inspect the episode records and run the evaluators.">
+<meta name="author" content="Gary Djigo">
+<meta name="google-site-verification" content="NCTD95MzahNMcrHJ1JqGQv07XgtK3hvi_Vb1eZo_VqI">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SenSa">
+<meta property="og:url" content="https://sensa-jepa.github.io/">
+<meta property="og:title" content="SenSa | JEPA benchmarks and visual planning">
+<meta property="og:description" content="Explore SenSa’s CPU visual planning results on H-JEPA and PreplayWM tasks. Read the technical reports, inspect the episode records and run the evaluators.">
+<meta property="og:image" content="https://sensa-jepa.github.io/research/h-jepa/first-success.png">
+<link rel="canonical" href="https://sensa-jepa.github.io/">
+<link rel="icon" href="/mark.svg?v=blue" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=blue">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "url": "https://sensa-jepa.github.io/",
+  "name": "SenSa",
+  "description": "Explore SenSa’s CPU visual planning results on H-JEPA and PreplayWM tasks. Read the technical reports, inspect the episode records and run the evaluators.",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Gary Djigo",
+    "sameAs": "https://orcid.org/0009-0001-2664-7502"
+  },
+  "alternateName": "SenSa Research"
+}
+</script><script defer src="/budget.js"></script>
+</head><body><a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/sensa.jpg" width="150" height="50" alt="SenSa"></a><nav aria-label="Research"><a href="/" aria-current="page">Overview</a><a href="/jepa/">JEPA guide</a><a href="/benchmarks/">Benchmarks</a><a href="/publications/">Papers</a></nav><a class="git" href="https://github.com/sensa-jepa">GitHub ↗</a></div></header>
+<main id="content" class="wrap">
+<section class="hero"><div><div class="label">SenSa · Independent research</div>
+<h1>JEPA benchmarks for visual planning</h1>
+<p class="lead">How quickly can a controller reach a goal it can see? We measured SenSa on four H-JEPA environments and tested a detour around an invisible wall in PreplayWM.</p>
+<div class="actions"><a href="/publications/" class="primary">Read the papers</a><a href="/benchmarks/" class="">Explore results →</a></div></div><section class="plot" aria-label="Time to first success">
+ <div class="label">First success · 600 episodes</div><div class="readout"><strong id="reached">573</strong><span>episodes by <b id="pct">50%</b><br>of the action budget</span></div>
+ <svg viewBox="0 0 482 224" role="img" aria-label="75 goals by one quarter of the budget, 573 by half, 585 by three quarters and 600 by the end.">
+ <path d="M37 191.0h424" stroke="#c3d0ea"/><text x="29" y="195.0" text-anchor="end">0</text><text x="37.0" y="214" text-anchor="middle">0%</text><path d="M37 146.75h424" stroke="#c3d0ea"/><text x="29" y="150.75" text-anchor="end">150</text><text x="143.0" y="214" text-anchor="middle">25%</text><path d="M37 102.5h424" stroke="#c3d0ea"/><text x="29" y="106.5" text-anchor="end">300</text><text x="249.0" y="214" text-anchor="middle">50%</text><path d="M37 58.25h424" stroke="#c3d0ea"/><text x="29" y="62.25" text-anchor="end">450</text><text x="355.0" y="214" text-anchor="middle">75%</text><path d="M37 14.0h424" stroke="#c3d0ea"/><text x="29" y="18.0" text-anchor="end">600</text><text x="461.0" y="214" text-anchor="middle">100%</text><path d="M37,191H41.24V191.00H45.48V191.00H49.72V191.00H53.96V191.00H58.20V191.00H62.44V191.00H66.68V191.00H70.92V191.00H75.16V191.00H79.40V190.71H83.64V190.71H87.88V190.71H92.12V190.41H96.36V189.53H100.60V189.23H104.84V188.94H109.08V188.94H113.32V187.75H117.56V185.99H121.80V180.97H126.04V180.97H130.28V176.84H134.52V173.00H138.76V170.94H143.00V168.88H147.24V165.04H151.48V160.62H155.72V146.75H159.96V123.74H164.20V91.29H168.44V87.16H172.68V81.56H176.92V78.31H181.16V52.94H185.40V51.17H189.64V48.22H193.88V34.94H198.12V33.18H202.36V31.41H206.60V30.22H210.84V29.63H215.08V27.87H219.32V25.21H223.56V24.03H227.80V23.44H232.04V23.44H236.28V22.56H240.52V22.56H244.76V21.97H249.00V21.97H253.24V21.97H257.48V21.67H261.72V20.78H265.96V20.78H270.20V20.78H274.44V20.78H278.68V20.78H282.92V20.78H287.16V20.78H291.40V20.49H295.64V20.49H299.88V20.49H304.12V20.19H308.36V19.60H312.60V19.01H316.84V19.01H321.08V19.01H325.32V18.72H329.56V18.72H333.80V18.72H338.04V18.72H342.28V18.72H346.52V18.72H350.76V18.72H355.00V18.43H359.24V18.43H363.48V17.84H367.72V17.54H371.96V17.25H376.20V16.66H380.44V16.66H384.68V16.66H388.92V16.66H393.16V14.88H397.40V14.59H401.64V14.59H405.88V14.59H410.12V14.59H414.36V14.59H418.60V14.29H422.84V14.29H427.08V14.29H431.32V14.29H435.56V14.29H439.80V14.29H444.04V14.29H448.28V14.29H452.52V14.29H456.76V14.00H461.00V14.00V191H37Z" fill="#023dfb" fill-opacity=".08"/><path d="M37,191H41.24V191.00H45.48V191.00H49.72V191.00H53.96V191.00H58.20V191.00H62.44V191.00H66.68V191.00H70.92V191.00H75.16V191.00H79.40V190.71H83.64V190.71H87.88V190.71H92.12V190.41H96.36V189.53H100.60V189.23H104.84V188.94H109.08V188.94H113.32V187.75H117.56V185.99H121.80V180.97H126.04V180.97H130.28V176.84H134.52V173.00H138.76V170.94H143.00V168.88H147.24V165.04H151.48V160.62H155.72V146.75H159.96V123.74H164.20V91.29H168.44V87.16H172.68V81.56H176.92V78.31H181.16V52.94H185.40V51.17H189.64V48.22H193.88V34.94H198.12V33.18H202.36V31.41H206.60V30.22H210.84V29.63H215.08V27.87H219.32V25.21H223.56V24.03H227.80V23.44H232.04V23.44H236.28V22.56H240.52V22.56H244.76V21.97H249.00V21.97H253.24V21.97H257.48V21.67H261.72V20.78H265.96V20.78H270.20V20.78H274.44V20.78H278.68V20.78H282.92V20.78H287.16V20.78H291.40V20.49H295.64V20.49H299.88V20.49H304.12V20.19H308.36V19.60H312.60V19.01H316.84V19.01H321.08V19.01H325.32V18.72H329.56V18.72H333.80V18.72H338.04V18.72H342.28V18.72H346.52V18.72H350.76V18.72H355.00V18.43H359.24V18.43H363.48V17.84H367.72V17.54H371.96V17.25H376.20V16.66H380.44V16.66H384.68V16.66H388.92V16.66H393.16V14.88H397.40V14.59H401.64V14.59H405.88V14.59H410.12V14.59H414.36V14.59H418.60V14.29H422.84V14.29H427.08V14.29H431.32V14.29H435.56V14.29H439.80V14.29H444.04V14.29H448.28V14.29H452.52V14.29H456.76V14.00H461.00V14.00" fill="none" stroke="#023dfb" stroke-width="2.6" stroke-linejoin="round"/>
+ <path id="line" d="M249 14V191" stroke="#182755" stroke-width="1.5" stroke-dasharray="4 4"/><circle id="point" cx="249" cy="21.965" r="5" fill="#023dfb" stroke="#fff" stroke-width="2"/></svg>
+ <div id="slider" hidden><label for="deadline">Explore the deadline</label><input id="deadline" type="range" min="0" max="100" step="1" value="50" aria-describedby="breakdown"></div>
+ <div id="breakdown" aria-live="polite">150 AntMaze · 129 Push-T · 150 FourRoom · 144 Cube</div></section></section>
+<div class="sectionhead"><div class="label">Research papers</div><span>23 December 2026</span></div><article class="entry"><div class="label">H-JEPA · Four environments</div><div><h2><a href="/research/h-jepa/" class="">Visual Planning with SenSa on Four H-JEPA Benchmarks</a></h2><p>On 200 fixed tasks, all three planning seeds reached every goal. The time to first success varied most in Push-T.</p><div class="small"><a href="/research/h-jepa/Sensa-Report.pdf" class="">PDF</a> &nbsp; <a href="/research/h-jepa/citation.bib" class="">BibTeX</a> &nbsp; <a href="https://github.com/sensa-jepa/sensa-visual-planning/blob/main/episodes.csv" class="">Episode data ↗</a></div></div></article><article class="entry"><div class="label">PreplayWM · OGBench Cube</div><div><h2><a href="/research/preplaywm/" class="">Visual Control Around an Invisible Wall with SenSa on PreplayWM</a></h2><p>In 41 of 50 transfers, the cube moved more than a centimetre farther from the goal before succeeding. The wall registered zero hits.</p><div class="small"><a href="/research/preplaywm/SenSa-Invisible-Wall.pdf" class="">PDF</a> &nbsp; <a href="/research/preplaywm/citation.bib" class="">BibTeX</a> &nbsp; <a href="https://github.com/sensa-jepa/sensa-invisible-wall/blob/main/episodes.csv" class="">Episode data ↗</a></div></div></article>
+<section class="aside"><h2>How does a JEPA predict?</h2><p>Follow a prediction from an image patch to a sequence of actions, then see what a planning benchmark can tell us.</p><a href="/jepa/">Read the illustrated guide →</a></section></main>
+<footer><div class="wrap bar"><span>Gary Djigo · Independent researcher · France</span><div><a href="https://orcid.org/0009-0001-2664-7502">ORCID</a> &nbsp; <a href="/publications/">Cite the reports</a> &nbsp; <a href="https://github.com/sensa-jepa">GitHub</a></div></div></footer>
+</body></html>

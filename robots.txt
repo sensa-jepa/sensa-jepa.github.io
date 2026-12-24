@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sensa-jepa.github.io/sitemap.xml

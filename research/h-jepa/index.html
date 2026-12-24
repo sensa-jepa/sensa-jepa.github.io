@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#023dfb"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Planning with SenSa on Four H-JEPA Benchmarks</title>
+<meta name="description" content="SenSa reached the goal in 600 episodes on 200 public H-JEPA tasks. Examine visual inputs, planning seeds, time to first success and CPU measurements.">
+<meta name="author" content="Gary Djigo">
+<meta name="citation_title" content="Visual Planning with SenSa on Four H-JEPA Benchmarks">
+<meta name="citation_author" content="Gary Djigo">
+<meta name="citation_publication_date" content="2026/12/23">
+<meta name="citation_pdf_url" content="https://sensa-jepa.github.io/research/h-jepa/Sensa-Report.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_firstpage" content="1">
+<meta name="citation_lastpage" content="4">
+<meta name="DC.publisher" content="Gary Djigo">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SenSa">
+<meta property="og:url" content="https://sensa-jepa.github.io/research/h-jepa/">
+<meta property="og:title" content="Visual Planning with SenSa on Four H-JEPA Benchmarks">
+<meta property="og:description" content="SenSa reached the goal in 600 episodes on 200 public H-JEPA tasks. Examine visual inputs, planning seeds, time to first success and CPU measurements.">
+<meta property="og:image" content="https://sensa-jepa.github.io/research/h-jepa/first-success.png">
+<link rel="canonical" href="https://sensa-jepa.github.io/research/h-jepa/"><link rel="alternate" type="application/pdf" href="https://sensa-jepa.github.io/research/h-jepa/Sensa-Report.pdf">
+<link rel="icon" href="/mark.svg?v=blue" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=blue">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "url": "https://sensa-jepa.github.io/research/h-jepa/",
+  "name": "Visual Planning with SenSa on Four H-JEPA Benchmarks",
+  "description": "SenSa reached the goal in 600 episodes on 200 public H-JEPA tasks. Examine visual inputs, planning seeds, time to first success and CPU measurements.",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Gary Djigo",
+    "sameAs": "https://orcid.org/0009-0001-2664-7502"
+  },
+  "abstract": "We measured how often SenSa reached a visual goal and how many actions it required. Across 200 fixed start–goal pairs in four H-JEPA environments, SenSa reached the goal in all 600 closed-loop episodes. The first success occurred within half of the action budget in 573 episodes. The remaining 27 consisted of 21 Push-T and six OGBench Cube episodes. Controller calls took 277.42 seconds across 102,000 actions, excluding simulation and rendering.",
+  "headline": "Visual Planning with SenSa on Four H-JEPA Benchmarks",
+  "datePublished": "2026-12-23",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://sensa-jepa.github.io/research/h-jepa/Sensa-Report.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head><body><a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/sensa.jpg" width="150" height="50" alt="SenSa"></a><nav aria-label="Research"><a href="/">Overview</a><a href="/jepa/">JEPA guide</a><a href="/benchmarks/">Benchmarks</a><a href="/publications/">Papers</a></nav><a class="git" href="https://github.com/sensa-jepa">GitHub ↗</a></div></header>
+<main id="content" class="wrap"><article class="prose"><div class="intro"><div class="label">Technical report · H-JEPA · Visual planning</div><h1>Visual Planning with SenSa on Four H-JEPA Benchmarks</h1>
+ <div class="byline"><a href="https://orcid.org/0009-0001-2664-7502" class="">Gary Djigo</a> · Independent researcher · France<br><time datetime="2026-12-23">23 December 2026</time> · 4 pages</div></div>
+ <h2>Abstract</h2><p class="lead">We measured how often SenSa reached a visual goal and how many actions it required. Across 200 fixed start–goal pairs in four H-JEPA environments, SenSa reached the goal in all 600 closed-loop episodes. The first success occurred within half of the action budget in 573 episodes. The remaining 27 consisted of 21 Push-T and six OGBench Cube episodes. Controller calls took 277.42 seconds across 102,000 actions, excluding simulation and rendering.</p>
+ <div class="actions"><a href="/research/h-jepa/Sensa-Report.pdf" class="primary">Read the PDF ↓</a><a href="https://github.com/sensa-jepa/sensa-visual-planning/blob/main/CLIENT.md" class="">Run the evaluator ↗</a><a href="/research/h-jepa/citation.bib" class="">BibTeX</a></div><h2>Tasks and observations</h2><p>We used the 50 fixed tasks per environment from <a href="https://github.com/kevinghst/H-JEPA/blob/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/docs/RESULTS.md" class="">Figure 6 of H-JEPA</a>. Each task ran with three base planning seeds, 42, 43 and 44, offset by task index. Each run used the same SenSa controller and the corresponding environment adapter. These tasks also informed development.</p>
+  <p>The inputs were current and goal RGB images. Visual AntMaze supplied 27 additional proprioceptive variables excluding global coordinates. SenSa revised its plan every ten actions.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Results for the four environments"><table><caption>First success across three planning seeds per task</caption><thead><tr><th scope="col">Environment</th><th scope="col">Actions<br>allowed</th><th scope="col">Median<br>step</th><th scope="col">By half<br>budget</th><th scope="col">By full<br>budget</th></tr></thead><tbody><tr><th scope="row">Visual AntMaze</th><td>350</td><td>110</td><td>150/150</td><td>150/150</td></tr><tr><th scope="row">Push-T</th><td>90</td><td>26</td><td>129/150</td><td>150/150</td></tr><tr><th scope="row">FourRoom Distractors</th><td>210</td><td>60</td><td>150/150</td><td>150/150</td></tr><tr><th scope="row">OGBench Cube</th><td>30</td><td>10</td><td>144/150</td><td>150/150</td></tr></tbody></table></div>
+  <figure><img src="first-success.png" alt="Cumulative success by action budget in each of the four environments. Push-T shows the longest tail."><figcaption>Each curve measures the fraction of episodes that have reached the goal at least once. <a href="/benchmarks/" class="">Change the deadline interactively.</a></figcaption></figure>
+  <h2>How to interpret the repetitions</h2><p>The 600 runs describe repeatability on 200 tasks. The original <a href="https://arxiv.org/abs/2610.06805" class="">H-JEPA paper</a> reports variation across independently trained models. A separate Push-T replication in the appendix has its own reset records. The table above uses the original series.</p><h2>Data and verification</h2><p>Inspect the <a href="https://github.com/sensa-jepa/sensa-visual-planning/blob/main/episodes.csv" class="">episode table</a> or use the <a href="https://github.com/sensa-jepa/sensa-visual-planning/tree/main/verification" class="">simulator verification tools</a> to check recorded actions. To collect new trajectories, run the <a href="https://github.com/sensa-jepa/sensa-visual-planning/blob/main/CLIENT.md" class="">editable evaluator</a> on your machine. It sends observations to the private SenSa controller and records the returned actions locally.</p>
+ <h2>Citation</h2><p>Djigo, Gary (2026). <em>Visual Planning with SenSa on Four H-JEPA Benchmarks.</em> Technical report. <a href="https://sensa-jepa.github.io/research/h-jepa/" class="">https://sensa-jepa.github.io/research/h-jepa/</a></p>
+ <p class="note">© 2026 Gary Djigo. The PDF report is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" class="">CC BY 4.0</a>.</p></article></main>
+<footer><div class="wrap bar"><span>Gary Djigo · Independent researcher · France</span><div><a href="https://orcid.org/0009-0001-2664-7502">ORCID</a> &nbsp; <a href="/publications/">Cite the reports</a> &nbsp; <a href="https://github.com/sensa-jepa">GitHub</a></div></div></footer>
+</body></html>

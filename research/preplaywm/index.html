@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#023dfb"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Control Around an Invisible Wall with SenSa on PreplayWM</title>
+<meta name="description" content="SenSa completed 50 cube transfers with zero invisible-wall contacts on the PreplayWM-OOD suite. Read the protocol, view a transfer and inspect the episode data.">
+<meta name="author" content="Gary Djigo">
+<meta name="citation_title" content="Visual Control Around an Invisible Wall with SenSa on PreplayWM">
+<meta name="citation_author" content="Gary Djigo">
+<meta name="citation_publication_date" content="2026/12/23">
+<meta name="citation_pdf_url" content="https://sensa-jepa.github.io/research/preplaywm/SenSa-Invisible-Wall.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_firstpage" content="1">
+<meta name="citation_lastpage" content="4">
+<meta name="DC.publisher" content="Gary Djigo">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SenSa">
+<meta property="og:url" content="https://sensa-jepa.github.io/research/preplaywm/">
+<meta property="og:title" content="Visual Control Around an Invisible Wall with SenSa on PreplayWM">
+<meta property="og:description" content="SenSa completed 50 cube transfers with zero invisible-wall contacts on the PreplayWM-OOD suite. Read the protocol, view a transfer and inspect the episode data.">
+<meta property="og:image" content="https://sensa-jepa.github.io/research/preplaywm/wall-results.png">
+<link rel="canonical" href="https://sensa-jepa.github.io/research/preplaywm/"><link rel="alternate" type="application/pdf" href="https://sensa-jepa.github.io/research/preplaywm/SenSa-Invisible-Wall.pdf">
+<link rel="icon" href="/mark.svg?v=blue" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=blue">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "url": "https://sensa-jepa.github.io/research/preplaywm/",
+  "name": "Visual Control Around an Invisible Wall with SenSa on PreplayWM",
+  "description": "SenSa completed 50 cube transfers with zero invisible-wall contacts on the PreplayWM-OOD suite. Read the protocol, view a transfer and inspect the episode data.",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Gary Djigo",
+    "sameAs": "https://orcid.org/0009-0001-2664-7502"
+  },
+  "abstract": "We evaluated SenSa on 50 cube transfers with an invisible 40 cm wall between the start and goal. The controller received current and goal images. It reached all 50 goals in 51 to 92 actions, with a median of 65.5 actions. The obstacle wrapper registered zero hits. In 41 episodes the cube temporarily moved more than 1 cm farther from its goal than at the start. A separate simulator replay reproduced the first successful step in all 50 episodes.",
+  "headline": "Visual Control Around an Invisible Wall with SenSa on PreplayWM",
+  "datePublished": "2026-12-23",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://sensa-jepa.github.io/research/preplaywm/SenSa-Invisible-Wall.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head><body><a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/sensa.jpg" width="150" height="50" alt="SenSa"></a><nav aria-label="Research"><a href="/">Overview</a><a href="/jepa/">JEPA guide</a><a href="/benchmarks/">Benchmarks</a><a href="/publications/">Papers</a></nav><a class="git" href="https://github.com/sensa-jepa">GitHub ↗</a></div></header>
+<main id="content" class="wrap"><article class="prose"><div class="intro"><div class="label">Technical report · PreplayWM · Visual control</div><h1>Visual Control Around an Invisible Wall with SenSa on PreplayWM</h1>
+ <div class="byline"><a href="https://orcid.org/0009-0001-2664-7502" class="">Gary Djigo</a> · Independent researcher · France<br><time datetime="2026-12-23">23 December 2026</time> · 4 pages</div></div>
+ <h2>Abstract</h2><p class="lead">We evaluated SenSa on 50 cube transfers with an invisible 40 cm wall between the start and goal. The controller received current and goal images. It reached all 50 goals in 51 to 92 actions, with a median of 65.5 actions. The obstacle wrapper registered zero hits. In 41 episodes the cube temporarily moved more than 1 cm farther from its goal than at the start. A separate simulator replay reproduced the first successful step in all 50 episodes.</p>
+ <div class="actions"><a href="/research/preplaywm/SenSa-Invisible-Wall.pdf" class="primary">Read the PDF ↓</a><a href="https://github.com/sensa-jepa/sensa-invisible-wall/blob/main/CLIENT.md" class="">Run the evaluator ↗</a><a href="/research/preplaywm/citation.bib" class="">BibTeX</a></div><h2>The detour</h2><p>Each of the 50 public <a href="https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD/tree/cd14112f9adcca4af9fe2e5caf6893c565f4214d/suites" class="">PreplayWM-OOD tasks</a> specifies a start and a goal. The wall stands halfway between them. The controller receives two RGB images. A calibrated adapter anticipates a possible obstruction. The evaluator keeps the wall coordinates, simulator state and collision counter. The tasks informed development.</p>
+  <figure><a href="task-0.webp"><img src="task-0.webp" loading="lazy" alt="Recorded task zero showing the cube detour from the camera and evaluator views."></a><figcaption>Task 0 reached the goal at action 81. The evaluator adds the overhead view for inspection.</figcaption></figure>
+  <h2>Distance and contact</h2><p>The first goal occurred at step 51 and the last at step 92. The 100- and 140-action checkpoints refer to the same 50 transfers. The simulator counted contact by either the gripper or the cube.</p>
+  <figure><img src="wall-results.png" loading="lazy" alt="First successful steps and peak increases in distance during the 50 transfers."><figcaption>Moving temporarily away from the goal was common. A final success count alone would miss this feature of the paths.</figcaption></figure>
+  <p>The appendix places the same 50 transfers in a wider <a href="https://github.com/sensa-jepa/sensa-invisible-wall/tree/main/panels" class="">twelve-panel development study</a> and documents a separate higher-mass control. The original <a href="https://arxiv.org/abs/2612.21260" class="">PreplayWM paper</a> describes the benchmark design.</p><h2>Data and verification</h2><p>Inspect the <a href="https://github.com/sensa-jepa/sensa-invisible-wall/blob/main/episodes.csv" class="">episode table</a> or use the <a href="https://github.com/sensa-jepa/sensa-invisible-wall/tree/main/verification" class="">simulator verification tools</a> to check recorded actions. To collect new trajectories, run the <a href="https://github.com/sensa-jepa/sensa-invisible-wall/blob/main/CLIENT.md" class="">editable evaluator</a> on your machine. It sends observations to the private SenSa controller and records the returned actions locally.</p>
+ <h2>Citation</h2><p>Djigo, Gary (2026). <em>Visual Control Around an Invisible Wall with SenSa on PreplayWM.</em> Technical report. <a href="https://sensa-jepa.github.io/research/preplaywm/" class="">https://sensa-jepa.github.io/research/preplaywm/</a></p>
+ <p class="note">© 2026 Gary Djigo. The PDF report is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" class="">CC BY 4.0</a>.</p></article></main>
+<footer><div class="wrap bar"><span>Gary Djigo · Independent researcher · France</span><div><a href="https://orcid.org/0009-0001-2664-7502">ORCID</a> &nbsp; <a href="/publications/">Cite the reports</a> &nbsp; <a href="https://github.com/sensa-jepa">GitHub</a></div></div></footer>
+</body></html>

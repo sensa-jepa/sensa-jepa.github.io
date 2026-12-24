@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#023dfb"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is JEPA? From image patches to visual planning | SenSa</title>
+<meta name="description" content="How joint-embedding predictive architectures learn representations. A guide to I-JEPA, V-JEPA 2, hierarchical world models and the H-JEPA visual planning tasks.">
+<meta name="author" content="Gary Djigo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SenSa">
+<meta property="og:url" content="https://sensa-jepa.github.io/jepa/">
+<meta property="og:title" content="What is JEPA? From image patches to visual planning | SenSa">
+<meta property="og:description" content="How joint-embedding predictive architectures learn representations. A guide to I-JEPA, V-JEPA 2, hierarchical world models and the H-JEPA visual planning tasks.">
+<meta property="og:image" content="https://sensa-jepa.github.io/research/h-jepa/first-success.png">
+<link rel="canonical" href="https://sensa-jepa.github.io/jepa/">
+<link rel="icon" href="/mark.svg?v=blue" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=blue">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "url": "https://sensa-jepa.github.io/jepa/",
+  "name": "What is JEPA? From image patches to visual planning | SenSa",
+  "description": "How joint-embedding predictive architectures learn representations. A guide to I-JEPA, V-JEPA 2, hierarchical world models and the H-JEPA visual planning tasks.",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Gary Djigo",
+    "sameAs": "https://orcid.org/0009-0001-2664-7502"
+  },
+  "headline": "What is JEPA? From image patches to visual planning | SenSa"
+}
+</script>
+</head><body><a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/sensa.jpg" width="150" height="50" alt="SenSa"></a><nav aria-label="Research"><a href="/">Overview</a><a href="/jepa/" aria-current="page">JEPA guide</a><a href="/benchmarks/">Benchmarks</a><a href="/publications/">Papers</a></nav><a class="git" href="https://github.com/sensa-jepa">GitHub ↗</a></div></header>
+<main id="content" class="wrap">
+<article class="prose"><div class="intro"><div class="label">Field guide · Visual prediction</div><h1>What is JEPA?</h1>
+<p class="lead">A Joint-Embedding Predictive Architecture learns to predict a representation of missing information from the information it can observe.</p></div>
+<p>Imagine looking at an image in which part of a red cube is covered. A context encoder summarises the visible region. A predictor estimates a vector for the hidden patch. During training, another encoder sees the target and supplies the vector against which the prediction is measured.</p>
+<figure><div class="flow" aria-label="Context and target representations are compared in the same space"><div><span>Visible patches</span><i>→</i><span>Context encoder</span><i>→</i><strong>Prediction</strong></div><div><span>Hidden patch</span><i>→</i><span>Target encoder</span><i>→</i><strong>Target vector</strong></div></div><figcaption>The training signal compares the predicted vector with the target vector. The target branch has access to the region hidden from the predictor.</figcaption></figure>
+<h2>From images to actions</h2>
+<p>In <a href="https://arxiv.org/abs/2301.08243" class="">I-JEPA</a>, the context comes from an image. With video, successive observations also carry information about how a scene changes. <a href="https://arxiv.org/abs/2506.09985" class="">V-JEPA 2</a> describes how interactions with a robot can teach a model to predict what happens under a proposed action.</p>
+<p>Consider two sequences of actions that end at the same target. One goes through a doorway and the other runs into a wall. A planner needs a model that can distinguish the consequences of the sequences. It can compare predicted outcomes with the goal, execute part of a plan and revise it after observing the result.</p>
+<h2>What does H-JEPA add?</h2>
+<p><a href="https://arxiv.org/abs/2610.06805" class="">H-JEPA</a> learns a hierarchy of predictive models operating across timescales. A longer step can represent progress toward a doorway, while shorter steps describe movements needed to cross it. This example illustrates why the choice of timescale matters.</p>
+<h2>How do you test a planner?</h2>
+<p>A simulator can measure whether the controller reached a goal, how long that took and which constraints it respected. The <a href="https://github.com/kevinghst/H-JEPA/blob/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/docs/RESULTS.md" class="">H-JEPA evaluation tasks</a> cover navigation, pushing and manipulation. SenSa is an independent controller evaluated on these tasks. The H-JEPA authors varied trained models across runs. Our study varied planning seeds within one fixed controller.</p>
+<p>The <a href="https://arxiv.org/abs/2612.21260" class="">PreplayWM study</a> asks a complementary question. A successful detour can begin by moving away from the destination. In SenSa’s <a href="/research/preplaywm/" class="">invisible-wall experiment</a>, that increase exceeded one centimetre in 41 of 50 transfers.</p>
+<div class="actions"><a href="/benchmarks/" class="primary">Explore 600 episodes</a><a href="/research/h-jepa/" class="">See the evaluation protocol →</a></div></article></main>
+<footer><div class="wrap bar"><span>Gary Djigo · Independent researcher · France</span><div><a href="https://orcid.org/0009-0001-2664-7502">ORCID</a> &nbsp; <a href="/publications/">Cite the reports</a> &nbsp; <a href="https://github.com/sensa-jepa">GitHub</a></div></div></footer>
+</body></html>
